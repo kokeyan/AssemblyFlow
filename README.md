@@ -1,3 +1,5 @@
+※AssemblyFlowは生成AI(gemini)を使って作られました。
+
 # AssemblyFlow
 
 **Minecraft Modpack 向けの工場ライン・レシピ工程設計ツール（Tauri + React）**  
