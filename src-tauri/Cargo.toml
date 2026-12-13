@@ -1,6 +1,6 @@
 [package]
 name = "assemblyflow"
-version = "1.0.0.020"
+version = "1.0.020"
 description = "A Tauri App"
 authors = ["you"]
 edition = "2024"
