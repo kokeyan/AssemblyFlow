@@ -1,0 +1,407 @@
+:root,
+[data-theme="dark"] {
+  --bg-sidebar: #1e1f22;
+  --bg-main: #2b2d30;
+  --bg-canvas: #232529;
+  --bg-card: #25262a;
+  --bg-slot: #1e1f22;
+  --bg-slot-empty: #18191c;
+  --bg-tab-bar: #18191c;
+  --bg-input: #1e1f22;
+  --bg-btn: #393b40;
+  --bg-btn-hover: #464950;
+  --border-btn: #4e5157;
+  --bg-hover: #35373b;
+  --bg-selected: #2e436e;
+  --border-color: #393b40;
+  --text-primary: #dfe1e5;
+  --text-secondary: #868a91;
+  --accent-blue: #3574f0;
+  --accent-blue-hover: #366acf;
+  --grid-dot: #45484f;
+  --danger-text: #f87171;
+}
+
+[data-theme="light"] {
+  --bg-sidebar: #f2f4f7;
+  --bg-main: #ffffff;
+  --bg-canvas: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-slot: #f1f5f9;
+  --bg-slot-empty: #e2e8f0;
+  --bg-tab-bar: #e5e7eb;
+  --bg-input: #ffffff;
+  --bg-btn: #e4e7ec;
+  --bg-btn-hover: #d0d5dd;
+  --border-btn: #98a2b3;
+  --bg-hover: #e5e9f0;
+  --bg-selected: #d4e2ff;
+  --border-color: #cbd5e1;
+  --text-primary: #101828;
+  --text-secondary: #475467;
+  --accent-blue: #2563eb;
+  --accent-blue-hover: #1d4ed8;
+  --grid-dot: #cbd5e1;
+  --danger-text: #dc2626;
+}
+
+[data-theme="midnight"] {
+  --bg-sidebar: #0d0e11;
+  --bg-main: #14161a;
+  --bg-canvas: #090a0d;
+  --bg-card: #12141a;
+  --bg-slot: #0d0e11;
+  --bg-slot-empty: #08090c;
+  --bg-tab-bar: #08090c;
+  --bg-input: #0d0e11;
+  --bg-btn: #1f222a;
+  --bg-btn-hover: #2b2f3a;
+  --border-btn: #343844;
+  --bg-hover: #1f2228;
+  --bg-selected: #1e3a8a;
+  --border-color: #262932;
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --accent-blue: #3b82f6;
+  --accent-blue-hover: #2563eb;
+  --grid-dot: #2d313d;
+  --danger-text: #f87171;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  font-family: "Segoe UI", "Yu Gothic UI", sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* ようこそ画面レイアウト */
+.welcome-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+.welcome-sidebar {
+  width: 240px;
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 12px;
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px 24px 8px;
+}
+
+.app-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #3574f0, #834df0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 16px;
+  color: #fff;
+}
+
+.app-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.app-version {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-primary);
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+
+.nav-item:hover {
+  background-color: var(--bg-hover);
+}
+
+.nav-item.active {
+  background-color: var(--bg-selected);
+  font-weight: 600;
+}
+
+.welcome-main {
+  flex: 1;
+  background-color: var(--bg-main);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 28px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 6px 10px;
+  gap: 8px;
+}
+
+.search-box input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 13px;
+  width: 100%;
+}
+
+.btn {
+  background-color: var(--bg-btn);
+  border: 1px solid var(--border-btn);
+  color: var(--text-primary);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: var(--bg-btn-hover);
+}
+
+.btn-primary {
+  background-color: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-blue-hover);
+}
+
+.project-list {
+  flex: 1;
+  overflow-y: auto;
+  margin-top: 12px;
+}
+
+.project-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.project-row:hover {
+  background-color: var(--bg-hover);
+}
+
+.project-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background-color: #3b5998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+  color: #fff;
+}
+
+.project-info-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.project-info-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* モーダル */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-window {
+  width: 540px;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  color: var(--text-primary);
+}
+
+.modal-header {
+  background-color: var(--bg-sidebar);
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-body {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.form-label {
+  width: 140px;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.form-input {
+  flex: 1;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  padding: 6px 10px;
+  color: var(--text-primary);
+  font-size: 13px;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--accent-blue);
+}
+
+.loader-group {
+  display: flex;
+  gap: 6px;
+}
+
+.loader-tab {
+  padding: 5px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  background-color: var(--bg-btn);
+  color: var(--text-primary);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.loader-tab.active {
+  border-color: var(--accent-blue);
+  background-color: var(--bg-selected);
+  font-weight: 600;
+}
+
+.modal-footer {
+  padding: 12px 24px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* トースト通知 */
+.toast-container {
+  position: fixed;
+  top: 40px;
+  right: 16px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast-card {
+  width: 340px;
+  background-color: var(--bg-main);
+  border: 1px solid #cf5b56;
+  border-left: 4px solid #cf5b56;
+  border-radius: 6px;
+  padding: 12px 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.toast-title {
+  font-weight: 600;
+  color: var(--danger-text);
+  margin-bottom: 4px;
+}
+
+/* XYFlow テーマ連動 */
+.react-flow__pane {
+  background-color: var(--bg-canvas);
+}
+
+.react-flow__controls button {
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  fill: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.react-flow__controls button:hover {
+  background-color: var(--bg-hover);
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
