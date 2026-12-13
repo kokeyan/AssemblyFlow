@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="assemblyflow_bridge"
+version="0.1.0"
+displayName="AssemblyFlow Bridge"
+description='''
+Companion data-bridge mod for AssemblyFlow recipe flow editor.
+'''
+
+[[dependencies.assemblyflow_bridge]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.assemblyflow_bridge]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="CLIENT"
