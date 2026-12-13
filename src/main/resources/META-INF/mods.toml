@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="assemblyflow_bridge"
-version="0.1.0"
+version="b1.0.0-build.11"
 displayName="AssemblyFlow Bridge"
 description='''
 Companion data-bridge mod for AssemblyFlow recipe flow editor.
